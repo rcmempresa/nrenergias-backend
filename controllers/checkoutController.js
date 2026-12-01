@@ -8,7 +8,7 @@ const handleCheckout = async (req, res) => {
     await client.query('BEGIN');
 
     const { shipping_details, order } = req.body;
-    const user_id = req.userId;
+    const user_id = req.userId || null; // null para guest checkout
     const { items, total_amount } = order;
 
     // Validações básicas:
